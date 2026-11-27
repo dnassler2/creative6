@@ -53,6 +53,7 @@
     }
 
     syncPaletteUI(ns.engine.getState().palette);
+    syncAutoUI(ns.engine.getState().autoMode);
 
     btnPalette.addEventListener('click', () => {
       const next = ns.engine.cyclePalette();

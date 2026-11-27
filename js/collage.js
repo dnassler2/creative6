@@ -25,7 +25,7 @@
     gridSize: 3,
     zones: [],
     paused: false,
-    autoMode: false,
+    autoMode: true,
     simMs: 0,
     lastRafMs: 0,
     nextLayerAtMs: 0,
@@ -165,13 +165,15 @@
 
     if (!state.paused) {
       state.simMs += dt;
-      if (state.autoMode && state.simMs >= state.autoResetAtMs) {
-        resetWithNewPalette();
-        if (state.onPaletteChange) {
-          state.onPaletteChange(state.palette);
+      if (state.simMs >= state.nextLayerAtMs) {
+        if (state.autoMode && state.simMs >= state.autoResetAtMs) {
+          resetWithNewPalette();
+          if (state.onPaletteChange) {
+            state.onPaletteChange(state.palette);
+          }
+        } else {
+          addNextZone();
         }
-      } else if (state.simMs >= state.nextLayerAtMs) {
-        addNextZone();
       }
     }
 
@@ -187,6 +189,7 @@
 
     resize();
     seedComposition();
+    if (state.autoMode) scheduleAutoReset();
 
     let resizeTimer = null;
     window.addEventListener('resize', () => {
