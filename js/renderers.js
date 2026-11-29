@@ -218,8 +218,8 @@
       });
     } else if (primaryMotif === 'charScramble') {
       const subset = pickCharSubset(4, 9);
-      const gridCols = 32;
-      const gridRows = 24;
+      const gridCols = 48;
+      const gridRows = 36;
       const rows = [];
       for (let r = 0; r < gridRows; r++) {
         let line = '';
@@ -1135,8 +1135,10 @@
 
     const cellSize = Math.max(12, feature.cellSizeNorm * minDim);
     const fontSize = Math.max(11, cellSize * 0.78);
-    const cols = Math.min(feature.rows[0].length, Math.ceil(bw / cellSize) + 1);
-    const rowCount = Math.min(feature.rows.length, Math.ceil(bh / cellSize) + 1);
+    const cols = Math.ceil(bw / cellSize) + 1;
+    const rowCount = Math.ceil(bh / cellSize) + 1;
+    const sourceRows = feature.rows.length;
+    const sourceCols = feature.rows[0].length;
 
     ctx.save();
     ctx.fillStyle = feature.color;
@@ -1146,11 +1148,11 @@
     ctx.textBaseline = 'middle';
 
     for (let r = 0; r < rowCount; r++) {
-      const line = feature.rows[r];
+      const line = feature.rows[r % sourceRows];
       const y = by + (r + 0.5) * cellSize;
       for (let c = 0; c < cols; c++) {
         const x = bx + (c + 0.5) * cellSize;
-        ctx.fillText(line[c], x, y);
+        ctx.fillText(line[c % sourceCols], x, y);
       }
     }
 
