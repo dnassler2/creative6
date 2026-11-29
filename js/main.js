@@ -32,10 +32,12 @@
 
     function showHud() {
       hud.classList.remove('hud-hidden');
+      document.body.classList.remove('cursor-hidden');
       window.clearTimeout(idleTimer);
       if (!hudHovered) {
         idleTimer = window.setTimeout(() => {
           hud.classList.add('hud-hidden');
+          document.body.classList.add('cursor-hidden');
         }, HUD_IDLE_MS);
       }
     }
