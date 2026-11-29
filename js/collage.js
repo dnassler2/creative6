@@ -9,6 +9,7 @@
   const MAX_KINETIC_ZONES = 2;
   const MAX_STRIPE_ZONES = 1;
   const MAX_CHECKER_ZONES = 1;
+  const MAX_SCRAMBLE_ZONES = 1;
   const MAX_SINE_ZONES = 2;
   const CYCLE_MIN_MS = 4200;
   const CYCLE_MAX_MS = 5800;
@@ -78,6 +79,7 @@
     const isKinetic = Math.random() < 0.55;
     const allowStripes = countFeatureType('stripes') < MAX_STRIPE_ZONES;
     const allowChecker = countFeatureType('checkerboard') < MAX_CHECKER_ZONES;
+    const allowScramble = countFeatureType('charScramble') < MAX_SCRAMBLE_ZONES;
     const allowSine = countFeatureType('sineWaves') < MAX_SINE_ZONES;
 
     const transitionType = randChoice(['wipe', 'slide', 'fade']);
@@ -108,6 +110,7 @@
       isKinetic,
       allowStripes,
       allowChecker,
+      allowScramble,
       allowSine,
     });
     zone.features = generated.features;
